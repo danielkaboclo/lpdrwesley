@@ -60,7 +60,6 @@ h1,h2,h3{letter-spacing:-.045em}.hero h1{font-size:clamp(3.7rem,6.25vw,6.7rem);l
   .hero-copy{padding-inline:16px}
   .hero h1{font-size:2.55rem}
 }
-<<<<<<< HEAD
 
 /* V9: center every landing page section on phones and tablets. */
 @media(max-width:1024px){
@@ -109,5 +108,3 @@ h1,h2,h3{letter-spacing:-.045em}.hero h1{font-size:clamp(3.7rem,6.25vw,6.7rem);l
   .footer-main>div:first-child{grid-column:auto}
   .care-card{padding:26px 20px}
 }
-=======
->>>>>>> a1f51420183424dbee44c0617a5de8f8327f2da8
