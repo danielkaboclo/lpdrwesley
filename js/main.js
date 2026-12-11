@@ -7,7 +7,7 @@ if(toggle && nav){
   toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true'; if(open) closeMenu(); else {toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Fechar menu');nav.classList.add('open');}});
   nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
   document.addEventListener('keydown',e=>{if(e.key==='Escape' && nav.classList.contains('open')){closeMenu();toggle.focus();}});
-  window.matchMedia('(min-width: 801px)').addEventListener('change',e=>{if(e.matches)closeMenu();});
+  window.matchMedia('(min-width: 1025px)').addEventListener('change',e=>{if(e.matches)closeMenu();});
 }
 const messages={geral:'Olá, vim pelo site do Dr. Weslley Franco e gostaria de agendar uma avaliação.',emagrecimento:'Olá, vim pelo site e gostaria de agendar uma avaliação.',hormonal:'Olá, vim pelo site e gostaria de agendar uma avaliação.',infantil:'Olá, vim pelo site e gostaria de agendar uma avaliação para meu filho.',acompanhamento:'Olá, vim pelo site e gostaria de saber mais sobre o acompanhamento médico.'};
 const phone=String(config.whatsapp||'').replace(/\D/g,'');
@@ -49,3 +49,64 @@ if(!reduce&&'IntersectionObserver' in window){const reveal=new IntersectionObser
 const progress=document.querySelector('.scroll-progress'), header=document.querySelector('.header'), sections=[...document.querySelectorAll('main section[id]')], navLinks=[...document.querySelectorAll('#nav a')];let pending=false;
 function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;if(progress)progress.style.width=`${max>0?Math.min(100,scrollY/max*100):0}%`;header?.classList.toggle('scrolled',scrollY>8);document.querySelector('.floating-book')?.classList.toggle('hero-visible',(document.querySelector('.hero')?.getBoundingClientRect().bottom||0)>innerHeight*.4);let id='inicio';for(const section of sections)if(section.getBoundingClientRect().top<150)id=section.id;navLinks.forEach(link=>{const active=link.getAttribute('href')===`#${id}`;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});pending=false;}
 window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(onScroll);}},{passive:true});onScroll();
+
+
+// V19: ciclo automático da jornada, apenas quando visível.
+const journeyTimeline=document.querySelector('[data-journey]');
+if(journeyTimeline && !reduce){
+ const stageList=journeyTimeline.querySelector('.journey-stages');
+ const stages=[...stageList.querySelectorAll('.journey-stage')];
+ const pause=journeyTimeline.querySelector('.journey-pause');
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const cycle=8000, advance=6000, hold=1200;
+ let elapsed=0, previous=null, frame=0, visible=false, paused=false;
+ journeyTimeline.classList.add('is-enhanced');
+ pause.hidden=false;
+ function paint(){
+  const t=elapsed%cycle;
+  const fraction=Math.min(1,t/advance);
+  const opacity=t>advance+hold?1-(t-advance-hold)/(cycle-advance-hold):Math.min(1,t/200);
+  journeyTimeline.style.setProperty('--journey-progress',fraction.toFixed(4));
+  journeyTimeline.style.setProperty('--journey-line-opacity',opacity.toFixed(3));
+  stages.forEach((stage,i)=>stage.classList.toggle('is-active',i===Math.min(stages.length-1,Math.floor(fraction*stages.length))));
+ }
+ function tick(now){
+  if(previous!==null)elapsed=(elapsed+Math.min(100,now-previous))%cycle;
+  previous=now;paint();frame=requestAnimationFrame(tick);
+ }
+ function sync(){
+  const run=visible&&!paused&&!document.hidden&&!motion.matches;
+  if(run&&!frame){previous=null;frame=requestAnimationFrame(tick);}
+  if(!run&&frame){cancelAnimationFrame(frame);frame=0;previous=null;}
+  if(motion.matches){journeyTimeline.classList.remove('is-enhanced');journeyTimeline.style.setProperty('--journey-progress',1);journeyTimeline.style.setProperty('--journey-line-opacity',1);pause.hidden=true;}
+  else {journeyTimeline.classList.add('is-enhanced');pause.hidden=false;paint();}
+ }
+ pause.addEventListener('click',()=>{paused=!paused;pause.textContent=paused?'Retomar animação':'Pausar animação';sync();});
+ if('IntersectionObserver' in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:.08}).observe(stageList);}
+ else {visible=true;sync();}
+ document.addEventListener('visibilitychange',sync);motion.addEventListener('change',sync);paint();
+}
+
+// V20: parallax discreto no retrato, somente quando a seção está visível.
+{
+ const scene=document.querySelector('.doctor-cinematic');
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ if(scene){
+  let frame=0, visible=false;
+  const photo=scene.querySelector('.doctor-scene');
+  const cta=scene.querySelector('[data-book]');
+  const floating=document.querySelector('.floating-book');
+  if(cta&&floating&&'IntersectionObserver' in window){new IntersectionObserver(entries=>floating.classList.toggle('doctor-cta-visible',entries[0].isIntersecting),{threshold:.05}).observe(cta);}
+  function paint(){
+   frame=0;
+   if(motion.matches){photo.style.removeProperty('--doctor-shift');return;}
+   const rect=scene.getBoundingClientRect();
+   const progress=Math.max(-1,Math.min(1,(innerHeight/2-(rect.top+rect.height/2))/((innerHeight+rect.height)/2)));
+   photo.style.setProperty('--doctor-shift',`${(progress*16).toFixed(2)}px`);
+  }
+  function schedule(){if(visible&&!frame)frame=requestAnimationFrame(paint);}
+  if('IntersectionObserver' in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule();}).observe(scene);}
+  else{visible=true;schedule();}
+  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);motion.addEventListener('change',()=>{if(motion.matches)photo.style.removeProperty('--doctor-shift');else schedule();});
+ }
+}

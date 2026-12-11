@@ -29,3 +29,24 @@ Hero centralizado em celulares e tablets até 1024px; desktop preservado.
 
 ## Revisão V10
 Centralização das seções e dos cards em telas de até 1024px. Removidos os rótulos em caixa alta acima dos títulos das seções, inclusive no hero. Títulos H1/H2, identificação médica e navegação preservados.
+
+## V13
+Identidade marrom, dourado e marfim inspirada na marca fornecida. Monograma recortado da referência. Sem alegação de especialidade até confirmação de RQE.
+
+## V16
+Liquid Glass nos cards de atendimento e diferenciais. Títulos e descrições das seções após o hero centralizados, empilhados em todas as resoluções. Hero preservado.
+
+## V17
+Ritmo cromático com marfim, linho e marrom profundo. Seção do médico em duas colunas no desktop, centralizada e empilhada até 1024px. CTA final contrastante. Demais conteúdos e interações preservados.
+
+## V19
+Jornada com ciclo automático de 8 segundos enquanto visível, pausa manual e respeito à preferência de movimento reduzido.
+
+## V20
+Seção Sobre com fotografia integrada ao fundo marrom, composição invertida em relação ao hero e parallax leve. Layout centralizado até 1024px.
+
+## V21
+Cabeçalho flutuante com Liquid Glass em CSS, desfoque real do conteúdo durante a rolagem, menu responsivo até 1024px. Seção Sobre com texto à esquerda e fotografia original à direita no desktop. Mobile preservado. Sem novas dependências.
+
+## V23
+Menu Liquid Glass fixo sobre o hero, sem faixa de fundo externa. Contorno dourado discreto e ajuste de espaco do hero.
