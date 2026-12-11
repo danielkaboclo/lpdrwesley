@@ -1,3 +1,9 @@
+# V30 - ESTUDO PRIVADO, NAO PUBLICAR
+
+Contem imagens de pacientes identificaveis e resultados fornecidos para avaliacao interna. Nao enviar ao GitHub, Vercel ou outros servicos publicos. A autorizacao por si so nao substitui as regras de anonimato e finalidade educativa do CFM. Para publicacao, usar uma versao sem essas fotografias, revisada pelo medico responsavel.
+
+Abra index.html localmente para revisar a composicao. A V29 continua sendo a base sem imagens de pacientes. WhatsApp oficial segue pendente.
+
 # Dr. Weslley Franco — Home / LP institucional
 
 ## Executar
@@ -54,3 +60,10 @@ Menu Liquid Glass fixo sobre o hero, sem faixa de fundo externa. Contorno dourad
 ## V26
 - FAQ: descricao centralizada e link sem sublinhado.
 - Mobile/tablet: transicao sem emenda nas duas fotografias.
+
+V27: assinatura horizontal do cabeçalho com o monograma e o lettering da referência visual; CRM em texto legível.
+
+V28: alinhamento optico do monograma e centralizacao do CRM sob o nome no cabecalho.
+
+
+V29: seção de experiências após a apresentação do médico. Link para busca pública de avaliações (não equivale a perfil verificado); substitua por URL oficial em js/config.js. O carrossel aparece quando houver relatos reais, autorizados, anonimizados e revisados em SITE_CONFIG.reviews. Nenhuma avaliação ou nota foi inventada. Fotos identificáveis de pacientes com resultados não estão no ZIP de publicação. Consulte o responsável médico e as regras do CFM antes de divulgar imagens ou relatos.

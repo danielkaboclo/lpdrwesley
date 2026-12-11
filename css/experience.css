@@ -817,3 +817,83 @@ main {
   }
   main>section.about.doctor-cinematic .doctor-info .btn {padding-inline:40px;}
 }
+
+
+/* V27 | Horizontal signature using the original WF brand lettering. */
+.header .brand-signature {display:flex;align-items:center;gap:11px;min-width:0;flex-shrink:0;}
+.header .brand-signature .brand-mark {width:53px;height:50px;flex:none;object-fit:contain;}
+.header .signature-name {display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;}
+.header .brand-wordmark {width:208px;max-width:100%;height:auto;display:block;object-fit:contain;}
+.header .signature-name small {font-size:10px;line-height:1.2;letter-spacing:.055em;color:#665340;white-space:nowrap;}
+@media(min-width:1025px) and (max-width:1249px){
+  .header .nav-wrap {gap:16px;padding-inline:20px;}
+  .header .brand-wordmark {width:185px;}
+  .header .brand-signature .brand-mark {width:47px;height:46px;}
+  .header nav {gap:12px;font-size:12px;}
+  .header .header-cta {display:none;}
+}
+@media(max-width:1024px){
+  .header .brand-signature {gap:8px;max-width:calc(100% - 55px);flex-shrink:1;}
+  .header .brand-signature .brand-mark {width:47px;height:44px;}
+  .header .brand-wordmark {width:190px;}
+  .header .signature-name {gap:5px;}
+  .header .signature-name small {font-size:9px;letter-spacing:.035em;}
+}
+@media(max-width:360px){
+  .header .brand-signature {gap:7px;}
+  .header .brand-signature .brand-mark {width:38px;height:39px;}
+  .header .brand-wordmark {width:166px;}
+  .header .signature-name small {font-size:8px;}
+}
+
+/* V28 | Optical alignment of the original horizontal signature. */
+.header .nav-wrap {align-items:center;}
+.header .brand-signature {align-self:center;align-items:center;gap:11px;line-height:1;}
+.header .brand-signature .brand-mark {align-self:center;transform:translateY(-5px);}
+.header .signature-name {align-self:center;align-items:center;justify-content:center;gap:5px;text-align:center;}
+.header .signature-name small {display:block;text-align:center;margin:0;}
+@media(max-width:1024px){
+  .header .brand-signature {gap:8px;}
+  .header .brand-signature .brand-mark {transform:translateY(-4px);}
+  .header .signature-name {gap:4px;}
+}
+@media(max-width:360px){
+  .header .brand-signature {gap:7px;}
+  .header .brand-signature .brand-mark {transform:translateY(-3px);}
+}
+
+/* V29 | Social proof: editorial composition and verified feedback, no invented ratings. */
+main>section.social-proof {background:#f5f1ea; color:#302720;}
+.social-proof .proof-layout {display:grid;grid-template-columns:1fr 1fr;max-width:1040px;margin:auto;overflow:hidden;border:1px solid #d9c9b1;border-radius:20px;background:linear-gradient(135deg,#fffdf8,#f0e7d8);box-shadow:0 16px 48px #4937280b;}
+.social-proof .proof-photo {position:relative;min-height:340px;overflow:hidden;margin:0;}
+.social-proof .proof-photo img {width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 58%;transition:transform .6s ease;}
+.social-proof .proof-content {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:22px;padding:clamp(28px,4vw,58px);min-width:0;}
+.social-proof .proof-content h3 {font-size:clamp(1.8rem,2.7vw,2.7rem);line-height:1.12;margin-bottom:15px;font-weight:500;}
+.social-proof .proof-content p {font-size:16px;line-height:1.75;}
+.social-proof .proof-source {border:0;padding:0;color:#785323;font-weight:600;}
+.social-proof .proof-content .btn {gap:20px;}
+.social-proof .proof-quote {margin:0;}
+.social-proof .proof-quote blockquote {font-size:clamp(1.2rem,2vw,1.75rem);line-height:1.5;letter-spacing:-.025em;margin:0 0 18px;color:#302720;overflow-wrap:anywhere;}
+.social-proof .proof-quote figcaption {font-size:13px;color:#785323;}
+.social-proof .proof-controls {display:flex;align-items:center;gap:16px;margin-top:22px;font-size:12px;}
+.social-proof .proof-controls[hidden] {display:none;}
+.social-proof .proof-controls button {border:1px solid #bda480;border-radius:50%;width:44px;height:44px;background:transparent;color:#302720;cursor:pointer;font-size:20px;transition:background .2s,color .2s;}
+.social-proof .proof-controls button:hover {background:#493728;color:#fff;}
+@media(hover:hover){.social-proof .proof-layout:hover .proof-photo img {transform:scale(1.035);}}
+@media(max-width:800px){.social-proof .proof-layout {grid-template-columns:1fr;max-width:580px;}.social-proof .proof-photo {min-height:0;aspect-ratio:16/10;}.social-proof .proof-content {align-items:center;text-align:center;padding:30px 22px 35px;}.social-proof .proof-controls {justify-content:center;}.social-proof .proof-content p {font-size:15px;}}
+@media(prefers-reduced-motion:reduce){.social-proof .proof-photo img {transition:none;transform:none!important;}}
+
+
+/* V30 | Private patient-photo carousel, using the supplied original files. */
+.patient-study .patient-carousel{max-width:1100px;margin:auto;min-width:0}
+.patient-study .patient-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;min-width:0}
+.patient-study .patient-photo{margin:0;min-width:0;overflow:hidden;border:1px solid #d9c9b1;border-radius:16px;background:#ebe2d5;box-shadow:0 12px 35px #49372813}
+.patient-study .patient-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain}
+.patient-study .patient-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:25px;color:#785323;font-size:12px;font-variant-numeric:tabular-nums}
+.patient-study .patient-controls button{display:grid;place-items:center;width:46px;height:46px;border:1px solid #bda480;border-radius:50%;background:transparent;color:#302720;cursor:pointer;font-size:20px;transition:background .2s,color .2s}
+.patient-study .patient-controls button:hover{background:#493728;color:#fff}
+.patient-study .patient-notice{max-width:700px;margin:25px auto 0;text-align:center;font-size:12px;line-height:1.65;color:#62584e}
+.patient-study .patient-action{display:flex;justify-content:center;margin-top:25px}
+@media(max-width:1024px){.patient-study .patient-track{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.patient-study .patient-photo:nth-child(n+3){display:none}}
+@media(max-width:640px){.patient-study .patient-track{grid-template-columns:minmax(0,1fr);max-width:400px;margin:auto}.patient-study .patient-photo:nth-child(n+2){display:none}}
+@media(prefers-reduced-motion:reduce){.patient-study .patient-controls button{transition:none}}

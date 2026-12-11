@@ -110,3 +110,26 @@ if(journeyTimeline && !reduce){
   window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);motion.addEventListener('change',()=>{if(motion.matches)photo.style.removeProperty('--doctor-shift');else schedule();});
  }
 }
+
+/* V29 | Feedback carousel, rendered only with actual approved content. */
+(()=>{
+ const root=document.querySelector('[data-proof]');if(!root)return;
+ const entries=Array.isArray(config.reviews)?config.reviews.filter(r=>r&&typeof r.text==='string'&&r.text.trim()):[];
+ const link=root.querySelector('[data-proof-link]');
+ if(config.reviewsUrl){try{const url=new URL(config.reviewsUrl);if(url.protocol==='https:'){link.href=url.href;link.firstChild.textContent='Consultar avaliações públicas ';}}catch(e){}}
+ if(!entries.length)return;
+ root.querySelector('[data-proof-fallback]').hidden=true;root.querySelector('[data-proof-reviews]').hidden=false;
+ const controls=root.querySelector('.proof-controls');controls.hidden=entries.length<2;let index=0;
+ function show(){const review=entries[index];root.querySelector('[data-proof-quote]').textContent='“'+review.text+'”';root.querySelector('[data-proof-author]').textContent=review.author||'Relato anonimizado';root.querySelector('[data-proof-count]').textContent=`${index+1} / ${entries.length}`;}
+ root.querySelector('[data-proof-prev]').addEventListener('click',()=>{index=(index+entries.length-1)%entries.length;show();});
+ root.querySelector('[data-proof-next]').addEventListener('click',()=>{index=(index+1)%entries.length;show();});show();
+})();
+
+
+/* V30 | Circular patient photo navigation. */
+(()=>{const root=document.querySelector('[data-patient-carousel]');if(!root)return;
+ const track=root.querySelector('[data-patient-track]'),count=root.querySelector('[data-patient-count]');
+ const total=track.children.length;function update(){count.textContent=String(track.firstElementChild.dataset.photoIndex).padStart(2,'0')+' / '+String(total).padStart(2,'0');}
+ function move(dir){if(dir>0)track.append(track.firstElementChild);else track.prepend(track.lastElementChild);update();}
+ root.querySelector('[data-patient-next]').addEventListener('click',()=>move(1));root.querySelector('[data-patient-prev]').addEventListener('click',()=>move(-1));update();
+})();
