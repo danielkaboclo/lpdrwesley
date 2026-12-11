@@ -785,3 +785,35 @@ main {
 .faq .faq-items details:first-child {
   border-top:none;
 }
+
+/* V26 | FAQ alignment and seamless photographic fades. */
+#duvidas .faq-heading > p:not(.credential) {
+  display:block;
+  width:min(100%, 600px);
+  max-width:none;
+  margin:19px auto 0;
+  padding:0;
+  text-align:center;
+}
+#duvidas .faq-heading .text-link {
+  margin:24px auto 0;
+  padding-bottom:0;
+  border-bottom:0;
+}
+#duvidas .faq-items, #duvidas .faq-items details:first-child {border-top:0;}
+@media(max-width:1024px){
+  /* Fade the whole photographic layer, including its background, before its edge.
+     This eliminates the one-pixel seam even at fractional zoom/device scaling. */
+  .hero .hero-media, .doctor-cinematic .doctor-scene {
+    border:0;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 70%,transparent 95%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0%,#000 70%,transparent 95%,transparent 100%);
+  }
+  .hero .hero-media::after {
+    background:linear-gradient(to top,#302720 0%,#302720 8%,#302720b0 22%,#30272030 42%,transparent 65%);
+  }
+  .doctor-cinematic .doctor-scene::after {
+    background:linear-gradient(to top,#302720 0%,#302720 8%,#302720d9 19%,#3027204d 38%,transparent 65%);
+  }
+  main>section.about.doctor-cinematic .doctor-info .btn {padding-inline:40px;}
+}

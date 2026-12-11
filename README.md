@@ -50,3 +50,7 @@ Cabeçalho flutuante com Liquid Glass em CSS, desfoque real do conteúdo durante
 
 ## V23
 Menu Liquid Glass fixo sobre o hero, sem faixa de fundo externa. Contorno dourado discreto e ajuste de espaco do hero.
+
+## V26
+- FAQ: descricao centralizada e link sem sublinhado.
+- Mobile/tablet: transicao sem emenda nas duas fotografias.
