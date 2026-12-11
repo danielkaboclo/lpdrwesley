@@ -108,3 +108,21 @@ h1,h2,h3{letter-spacing:-.045em}.hero h1{font-size:clamp(3.7rem,6.25vw,6.7rem);l
   .footer-main>div:first-child{grid-column:auto}
   .care-card{padding:26px 20px}
 }
+
+/* V11: preserve portrait proportions on desktop and ultrawide displays. */
+@media(min-width:1025px){
+  .hero-media{
+    inset:0 max(0px, calc((100% - 1660px) / 2)) 0 auto;
+    width:min(65%, 840px);
+  }
+  .hero-media>img{object-position:50% 22%}
+  .hero-media::after{
+    background:linear-gradient(90deg,#102623 0%,#102623c9 12%,#10262345 30%,transparent 52%),linear-gradient(0deg,#102623a8,transparent 25%);
+  }
+  .hero::after{background:linear-gradient(90deg,#102623 0%,#102623 25%,transparent 54%)}
+}
+@media(min-width:1661px){
+  .hero-media::after{
+    background:linear-gradient(90deg,#102623 0%,#102623c9 12%,#10262345 30%,transparent 52%),linear-gradient(270deg,#102623 0%,#10262300 20%),linear-gradient(0deg,#102623a8,transparent 25%);
+  }
+}
