@@ -728,3 +728,37 @@ main {
 @media (min-width:1025px) {
   .hero-layout {padding-top: 84px;}
 }
+
+
+/* V24: transparent brand, aligned glass navigation and protected portrait framing. */
+.header,.header.scrolled {display:flex;justify-content:center;align-items:flex-start;inset:0 0 auto;}
+.header .nav-wrap {margin:0 auto;max-width:1360px;flex:0 1 auto;}
+.brand-mark {mix-blend-mode:normal;background:transparent;object-fit:contain;}
+.header .brand-mark {width:52px;height:52px;}
+@media(min-width:1250px){
+  .header .nav-wrap {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;}
+  .header .brand {justify-self:start;}
+  .header nav {justify-self:center;}
+  .header .header-cta {justify-self:end;}
+  .header .header-cta[style*="display: none"] {display:none;}
+}
+@media(min-width:1025px){
+  .hero-media>img {object-position:50% 0%;}
+  .hero-layout {padding-top:90px;}
+  .doctor-scene img {object-position:50% 40%;}
+}
+@media(max-width:1024px){
+  .hero-media {top:48px;}
+  .hero-media>img {object-position:50% 0%;}
+  .hero-copy {padding-top:calc(clamp(315px,48vw,490px) + 48px);}
+  .hero-inner {margin-inline:auto;}
+  .header .brand-mark {width:45px;height:45px;}
+  .doctor-scene img {object-position:50% 33%;}
+  .doctor-cinematic-layout {margin-inline:auto;}
+}
+@media(max-width:360px){.header .brand-mark{width:38px;height:38px;}}
+/* Keep the photographic background continuous behind the floating menu. */
+@media(max-width:1024px){
+  .hero-media {top:0;height:calc(clamp(420px,62vw,650px) + 48px);background:#b1b49d;}
+  .hero-media>img {inset:48px 0 0;height:calc(100% - 48px);mask-image:linear-gradient(to bottom,transparent,#000 36px);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 36px);}
+}

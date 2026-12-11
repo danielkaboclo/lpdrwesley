@@ -50,3 +50,5 @@ Cabeçalho flutuante com Liquid Glass em CSS, desfoque real do conteúdo durante
 
 ## V23
 Menu Liquid Glass fixo sobre o hero, sem faixa de fundo externa. Contorno dourado discreto e ajuste de espaco do hero.
+
+V24: monograma com transparencia real, alinhamento do menu flutuante e enquadramento responsivo dos retratos.
