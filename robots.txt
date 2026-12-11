@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Adicionar URL absoluta do sitemap no lançamento.
