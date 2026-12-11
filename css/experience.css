@@ -762,3 +762,26 @@ main {
   .hero-media {top:0;height:calc(clamp(420px,62vw,650px) + 48px);background:#b1b49d;}
   .hero-media>img {inset:48px 0 0;height:calc(100% - 48px);mask-image:linear-gradient(to bottom,transparent,#000 36px);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 36px);}
 }
+
+
+/* V25 | FAQ heading alignment and cleaner first row */
+.faq .faq-heading {
+  text-align:center;
+  max-width:760px;
+  margin-inline:auto;
+}
+.faq .faq-heading > p:not(.credential) {
+  max-width:540px;
+  margin:19px auto 0;
+  text-align:center;
+}
+.faq .faq-heading .text-link {
+  margin-inline:auto;
+}
+.faq .faq-items {
+  border-top:none;
+  margin-top:34px;
+}
+.faq .faq-items details:first-child {
+  border-top:none;
+}
